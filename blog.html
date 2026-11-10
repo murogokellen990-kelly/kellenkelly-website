@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kellen Kelly Blog</title>
+<meta name="description" content="Notes on making digital products, tips for creators, and food and home life.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="blog.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+</head><body><header class="bar"><div class="wrap">
+<a class="logo" href="index.html">kellen<span>.</span>kelly</a>
+<nav aria-label="Site"><ul>
+<li><a href="index.html#work">Work</a></li>
+<li><a href="blog.html" aria-current="page">Blog</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul></nav></div></header>
+<main class="wrap">
+<section class="b-hero">
+<p class="eyebrow">The blog</p>
+<h1>Notes from<br>the <em>making</em> side.</h1>
+<p>Behind the scenes of creating and selling digital products, practical tips for other creators, health and wellbeing, and a little food and home life.</p>
+</section>
+<div class="filters" role="group" aria-label="Filter posts by topic">
+<button type="button" id="f-all" data-f="all" aria-pressed="true">All posts</button>
+<button type="button" id="f-journey" data-f="journey" aria-pressed="false">Creator journey</button>
+<button type="button" id="f-tips" data-f="tips" aria-pressed="false">Tips for creators</button>
+<button type="button" id="f-home" data-f="home" aria-pressed="false">Food &amp; home life</button>
+<button type="button" id="f-health" data-f="health" aria-pressed="false">Health &amp; wellbeing</button>
+<button type="button" id="f-life" data-f="life" aria-pressed="false">Life &amp; goals</button>
+</div>
+<ul class="posts" id="posts">
+<li class="post-row" data-cat="life"><a href="blog-am-i-the-problem.html">
+<span class="meta">7 Nov 2026<br>9 min read</span>
+<div><h2>Am I the problem? What six months of silence taught me</h2><p>I stopped reaching out to see who would reach back. Boundaries vs walls, 7 life lessons, and 10 questions to ask yourself every day.</p></div>
+<span class="cat">Life &amp; goals</span></a></li>
+<li class="post-row" data-cat="life"><a href="blog-christmas-is-near.html">
+<span class="meta">6 Nov 2026<br>6 min read</span>
+<div><h2>Christmas is near and the year is about to end. Did you reach your goals?</h2><p>An honest, slightly funny end-of-year check-in: what happened to our January goals, why you did more than you think, and how to finish the year strong.</p></div>
+<span class="cat">Life &amp; goals</span></a></li>
+<li class="post-row" data-cat="health"><a href="blog-thriving-under-pressure.html">
+<span class="meta">4 Nov 2026<br>7 min read</span>
+<div><h2>Thriving under pressure: the health squeeze of adults aged 26 to 50</h2><p>Stress, weight, diabetes and too little movement. What the numbers say about our health in the US, Europe and the Gulf, and small habits that help.</p></div>
+<span class="cat">Health & wellbeing</span></a></li>
+<li class="post-row" data-cat="journey"><a href="blog-why-i-make-digital-products.html">
+<span class="meta">4 Nov 2026<br>4 min read</span>
+<div><h2>Why I make digital products</h2><p>Cookbooks, kids' stories, coloring books and now a budget planner. Here's what ties them together and what I'm learning along the way.</p></div>
+<span class="cat">Creator journey</span></a></li>
+<li class="post-row" data-cat="tips"><a href="blog-google-sheet-to-product.html">
+<span class="meta">4 Nov 2026<br>6 min read</span>
+<div><h2>How I turned a Google Sheet into a product people can buy</h2><p>The exact steps I used to sell a spreadsheet template on Gumroad, including the little link trick that gives every buyer their own copy.</p></div>
+<span class="cat">Tips for creators</span></a></li>
+<li class="post-row" data-cat="home"><a href="blog-calmer-money-month.html">
+<span class="meta">4 Nov 2026<br>4 min read</span>
+<div><h2>5 simple money habits for a calmer month</h2><p>Small habits that make money feel less stressful at home, no complicated system needed.</p></div>
+<span class="cat">Food & home life</span></a></li>
+</ul>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Kellen Kelly</span><span>Notes from a digital products creator</span></div></footer>
+<script>
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  document.querySelectorAll('.post-row').forEach(r=>{r.hidden=!(b.dataset.f==='all'||r.dataset.cat===b.dataset.f);});
+}));
+</script>
+</body></html>

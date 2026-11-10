@@ -1,0 +1,420 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kellen Kelly Portfolio</title>
+<meta name="description" content="Kellen Kelly, digital products creator: coloring books, budget planners, cookbooks and kids' stories.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column, a sticky top bar, sections separated by space rather than boxes; one amber accent. */
+:root{
+  --bg:#0e1116;
+  --surface:#151a21;
+  --line:#242b35;
+  --fg:#e8ebf0;
+  --muted:#8b95a5;
+  --accent:#f0a35e;
+  --accent-ink:#1a1006;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);
+  font:400 1.0625rem/1.65 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto}
+
+/* nav */
+header.bar{
+  position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font:700 1.1rem/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{font:500 .9rem/1 var(--body);color:var(--muted);text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--fg)}
+
+section{padding-block:clamp(72px, 11vw, 128px)}
+.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-weight:700;font-size:clamp(2rem, 4.5vw, 2.9rem);line-height:1.08;letter-spacing:-.02em}
+
+/* hero */
+.hero{padding-block:clamp(80px, 14vw, 160px) clamp(64px, 10vw, 112px)}
+.status{display:inline-flex;align-items:center;gap:10px;font:400 .82rem/1 var(--mono);color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:32px}
+.status i{width:8px;height:8px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 4px rgba(95,211,141,.15)}
+.hero h1{font-weight:800;font-size:clamp(3rem, 10vw, 6.6rem);line-height:.96;letter-spacing:-.035em}
+.hero h1 .accent{color:var(--accent)}
+.hero p.lede{max-width:34ch;font-size:clamp(1.15rem, 2.2vw, 1.4rem);line-height:1.5;color:var(--muted);margin:28px 0 40px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--body);text-decoration:none;
+  background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:16px 24px;cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
+.btn svg{transition:transform .25s ease}
+.btn:hover svg{transform:translateX(3px)}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.hero-row .ghost{font:500 .95rem/1 var(--body);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:color .2s,border-color .2s}
+.hero-row .ghost:hover{color:var(--fg);border-color:var(--fg)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px, 7vw, 88px);margin-top:40px}
+.about-grid > *{min-width:0}
+.about-copy p{max-width:62ch;color:#c4cad4;margin:0 0 1.1em}
+.timeline{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;border-left:1px solid var(--line)}
+.timeline li{padding-left:20px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-4px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.timeline li:last-child::before{background:var(--accent)}
+.timeline .yr{font:500 .78rem/1 var(--mono);color:var(--muted);display:block;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.skills h3{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.skills + .skills{margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 .85rem/1 var(--mono);padding:9px 12px;border:1px solid var(--line);border-radius:8px;color:var(--fg);transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* projects */
+.proj-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:44px}
+.proj-head p{color:var(--muted);max-width:38ch;margin:0}
+.projects{display:grid;grid-template-columns:repeat(2, 1fr);gap:24px}
+.card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:#3a4452}
+.thumb{aspect-ratio:4/3;max-width:100%;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb .win{position:absolute;inset:18% 12% -6% 12%;border-radius:10px 10px 0 0;background:var(--bg);border:1px solid rgba(255,255,255,.08);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);padding:12px}
+.card:hover .thumb .win{transform:translateY(-6%)}
+.book{position:absolute;left:50%;top:14%;bottom:-4%;width:52%;transform:translateX(-50%);border-radius:4px 10px 10px 4px;padding:18px 14px 14px 20px;display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid rgba(255,255,255,.1);box-shadow:inset 6px 0 0 rgba(255,255,255,.06),0 20px 40px -18px rgba(0,0,0,.8);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover .book{transform:translateX(-50%) translateY(-6%) rotate(-2deg)}
+.b-kind{font:500 .6rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.b-title{font:700 clamp(.95rem,1.6vw,1.15rem)/1.1 var(--display);color:var(--fg);text-wrap:balance}
+.b-by{margin-top:auto;font:400 .62rem/1 var(--mono);color:var(--muted)}
+.buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font:600 .92rem/1 var(--body);background:var(--accent);color:var(--accent-ink);border-radius:9px;padding:12px 16px;transition:box-shadow .25s}
+.card:hover .buy{box-shadow:0 8px 24px -10px var(--accent)}
+.buy svg{transition:transform .25s}
+.card:hover .buy svg{transform:translateX(3px)}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover{transform:scale(1.04)}
+.soon{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;font:500 .85rem/1 var(--mono);color:var(--muted);border:1px dashed var(--line);border-radius:9px;padding:12px 16px}
+.dots{display:flex;gap:5px;margin-bottom:12px}
+.dots b{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.ln{height:7px;border-radius:4px;background:var(--line);margin-bottom:8px}
+.t1{background:radial-gradient(120% 90% at 0% 0%, #2c3b52 0%, #161c25 70%)}
+.t2{background:radial-gradient(120% 90% at 100% 0%, #4a3220 0%, #1a1714 70%)}
+.t3{background:radial-gradient(120% 90% at 50% 0%, #1f3d3a 0%, #121a1a 70%)}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body .idx{font:500 .75rem/1 var(--mono);color:var(--muted)}
+.card-body h3{font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
+.card-body p{margin:0;color:var(--muted);font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.tags span{font:400 .72rem/1 var(--mono);color:var(--muted);background:var(--bg);border-radius:6px;padding:6px 8px}
+
+
+/* blog teaser */
+.ghost-link{font:500 .95rem/1 var(--body);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:color .2s,border-color .2s}
+.ghost-link:hover{color:var(--fg);border-color:var(--fg)}
+.bposts{display:grid;grid-template-columns:repeat(3, 1fr);gap:24px}
+.bpost{display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:border-color .3s, transform .3s}
+.bpost:hover{border-color:#3a4452;transform:translateY(-4px)}
+.bpost:hover h3{color:var(--accent)}
+.bcat{font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bpost h3{font-weight:700;font-size:1.25rem;line-height:1.2;letter-spacing:-.01em;transition:color .2s}
+.bpost p{margin:0;color:var(--muted);font-size:.95rem}
+.bmeta{margin-top:auto;padding-top:8px;font:400 .78rem/1 var(--mono);color:var(--muted)}
+@media (max-width: 860px){.bposts{grid-template-columns:1fr}}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px, 7vw, 88px);margin-top:40px}
+.contact-grid > *{min-width:0}
+.contact-copy p{color:var(--muted);max-width:40ch;margin:0 0 28px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:500 1rem/1.3 var(--mono);margin-bottom:32px;user-select:all}
+.copy{font:500 .78rem/1 var(--mono);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;user-select:none;transition:color .2s,border-color .2s}
+.copy:hover{color:var(--fg);border-color:var(--muted)}
+.socials{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.socials a{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;transition:color .2s,padding .25s}
+.socials a span{font:400 .82rem/1 var(--mono);color:var(--muted)}
+.socials a:hover{color:var(--accent);padding-left:8px}
+form{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+label{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+input,textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--fg);background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:14px 16px;transition:border-color .2s, box-shadow .2s}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,163,94,.18)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#e07070}
+.form-note{font-size:.92rem;color:var(--muted);min-height:1.4em;margin:0}
+.form-note.ok{color:#5fd38d}
+.form-note.err{color:#e88b8b}
+
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font:400 .82rem/1.5 var(--mono)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* load-in: starts visible, only lifts slightly */
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d2{animation-delay:.08s}.rise.d3{animation-delay:.16s}.rise.d4{animation-delay:.24s}
+
+@media (max-width: 860px){
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 600px){
+  nav ul{gap:14px}
+  nav li.hide-sm{display:none}
+  .projects{grid-template-columns:1fr}
+  .projects .card:last-child{grid-column:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">kellen<span>.</span>kelly</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li class="hide-sm"><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="status rise"><i></i>Ebooks · Planners · Coloring books · Kids' stories</div>
+    <h1 class="rise d2">Hi, I'm Kellen.<br><span class="accent">I make books people use.</span></h1>
+    <p class="lede rise d3">A digital products creator making cookbooks, budget planners, coloring books and kids' stories that families come back to.</p>
+    <div class="hero-row rise d4">
+      <a class="btn" href="#work">View My Work
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="ghost" href="#contact">Get in touch</a>
+      <a class="ghost" href="blog-am-i-the-problem.html">New on the blog: Am I the problem? &rarr;</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="eyebrow">About me</p>
+    <h2>From a page of ideas to books on real shelves and screens.</h2>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>I started by making the things I wished I could find: a clear recipe guide, a calm bedtime story, a coloring book that made little ones feel brave. Friends and family asked for copies, and that turned into a growing collection of digital products.</p>
+        <p>Today I write, illustrate and design ebooks and printables for parents, kids and home cooks. Every product is made to be easy to use: clear steps, friendly pictures, and pages that print well at home.</p>
+        <p>I'm always working on the next one, whether it's a new cookbook, a health guide, or a story for children going through something big.</p>
+        <ol class="timeline">
+          <li><span class="yr">The start</span>Made my first printables and stories for family and friends.</li>
+          <li><span class="yr">Growing</span>Created coloring books and seasonal storybooks for kids.</li>
+          <li><span class="yr">Now</span>Publishing cookbooks, health guides and kids' books for families everywhere.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="skills">
+          <h3>What I create</h3>
+          <div class="chips">
+            <span class="chip">Cookbooks</span><span class="chip">Health guides</span><span class="chip">Coloring books</span>
+            <span class="chip">Activity books</span><span class="chip">Kids' short stories</span><span class="chip">Budget planners</span><span class="chip">Printables</span>
+          </div>
+        </div>
+        <div class="skills">
+          <h3>How I make them</h3>
+          <div class="chips">
+            <span class="chip">Writing</span><span class="chip">Canva design</span><span class="chip">Illustration</span>
+            <span class="chip">AI image tools</span><span class="chip">Google Sheets</span><span class="chip">Print-ready PDFs</span><span class="chip">Selling online</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="proj-head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2>Books &amp; printables</h2>
+      </div>
+      <p>A few of my favourite products. Each one is made to be read, cooked from, colored in, or planned with.</p>
+    </div>
+    <div class="projects">
+      <a class="card" href="https://murogokellen.gumroad.com/l/budget-planner" target="_blank" rel="noopener">
+        <div class="thumb t3"><img class="cover" src="planner-cover.jpg" alt="Clear &amp; Calm Budget Planner: a Google Sheets budget spreadsheet showing the January tab with monthly totals, a spending log and a chart" width="900" height="900" loading="lazy" style="object-position:center top"></div>
+        <div class="card-body">
+          <span class="idx">Budget planner · Google Sheets</span>
+          <h3>Clear &amp; Calm Budget Planner 2027</h3>
+          <p>Plan your money month by month, log your spending, and watch your savings goals, debt payoff and net worth update automatically. Works in any currency.</p>
+          <div class="tags"><span>Google Sheets</span><span>18 tabs</span><span>Instant access</span></div>
+          <span class="buy">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="card" href="https://murogokellen.gumroad.com/l/crystal-winter" target="_blank" rel="noopener">
+        <div class="thumb t1"><img class="cover" src="crystal-cover.jpg" alt="Crystal Winter adult coloring book cover: a polar bear, wolf, moose, snowy owl and snow leopard under the northern lights" width="900" height="900" loading="lazy"></div>
+        <div class="card-body">
+          <span class="idx">Adult coloring book · Printable PDF</span>
+          <h3>Crystal Winter</h3>
+          <p>39 detailed winter designs to color, including crystal animals, frozen castles, cozy cabins and snowy villages. Print at home and color again and again.</p>
+          <div class="tags"><span>39 designs</span><span>Letter &amp; A4</span><span>Instant download</span></div>
+          <span class="buy">Buy on Gumroad · $6 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="card" href="https://murogokellen.gumroad.com/l/cute-animal-friends" target="_blank" rel="noopener">
+        <div class="thumb t2"><img class="cover" src="https://public-files.gumroad.com/imwti5lxt65raiqlg8gr4w7yd6ww" alt="Cute Animal Friends coloring book cover with friendly cartoon animals" width="900" height="900" loading="lazy"></div>
+        <div class="card-body">
+          <span class="idx">Kids' coloring book · Ages 3–8</span>
+          <h3>Cute Animal Friends</h3>
+          <p>38 printable pages of friendly lions, koalas, giraffes, penguins and more for little ones to color. Print at home as many times as you like.</p>
+          <div class="tags"><span>38 pages</span><span>Printable</span><span>Instant download</span></div>
+          <span class="buy">Buy on Gumroad · $6 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="card" href="https://murogokellen.gumroad.com/l/dtfuq" target="_blank" rel="noopener">
+        <div class="thumb t1"><img class="cover" src="maple-cover.jpg" alt="Cover of The Last House on Maple Street: four kids in Halloween costumes look up at a glowing old house lined with jack-o'-lanterns" width="778" height="783" loading="lazy"></div>
+        <div class="card-body">
+          <span class="idx">Kids' story · Ages 7–12</span>
+          <h3>The Last House on Maple Street</h3>
+          <p>A Halloween story of courage and kindness. Every kid on Maple Street knows never to knock on the creepy old house, until one brave kid does.</p>
+          <div class="tags"><span>Halloween</span><span>Illustrated</span><span>PDF</span></div>
+          <span class="buy">Buy on Gumroad · $3.50 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="card" href="#work">
+        <div class="thumb t2"><div class="book"><span class="b-kind">Cookbook</span><span class="b-title">Soft, Crackly &amp; Stuffed</span><span class="b-by">Kellen Kelly</span></div></div>
+        <div class="card-body">
+          <span class="idx">Ebook · PDF</span>
+          <h3>Soft, Crackly &amp; Stuffed</h3>
+          <p>A step-by-step guide to five kinds of soft, crackly stuffed cookies, with photos for every stage.</p>
+          <div class="tags"><span>5 recipes</span><span>Step-by-step</span><span>Instant download</span></div>
+          <span class="soon">Coming soon</span>
+        </div>
+      </a>
+      <a class="card" href="#work">
+        <div class="thumb t3"><div class="book"><span class="b-kind">Coloring &amp; activity</span><span class="b-title">Little Girls, Big Brave Hearts</span><span class="b-by">Kellen Kelly</span></div></div>
+        <div class="card-body">
+          <span class="idx">Coloring book · Ages 4–7</span>
+          <h3>Little Girls, Big Brave Hearts</h3>
+          <p>A coloring and activity book that helps young girls build confidence one page at a time.</p>
+          <div class="tags"><span>Printable</span><span>Activities</span><span>Confidence</span></div>
+          <span class="soon">Coming soon</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="proj-head">
+      <div>
+        <p class="eyebrow">From the blog</p>
+        <h2>Notes from the making side</h2>
+      </div>
+      <a class="ghost-link" href="blog.html">All posts &rarr;</a>
+    </div>
+    <div class="bposts"><a class="bpost" href="blog-am-i-the-problem.html"><span class="bcat">Life &amp; goals</span><h3>Am I the problem? What six months of silence taught me</h3><p>I stopped reaching out to see who would reach back. Here's what the quiet showed me about people, family, boundaries and myself.</p><span class="bmeta">7 Nov 2026 · 9 min read</span></a><a class="bpost" href="blog-christmas-is-near.html"><span class="bcat">Life &amp; goals</span><h3>Christmas is near and the year is about to end. Did you reach your goals?</h3><p>An honest, slightly funny end-of-year check-in: what happened to our January goals, why you did more than you think, and how to finish the year strong.</p><span class="bmeta">6 Nov 2026 · 6 min read</span></a><a class="bpost" href="blog-thriving-under-pressure.html"><span class="bcat">Health & wellbeing</span><h3>Thriving under pressure: the health squeeze of adults aged 26 to 50</h3><p>Stress, weight, diabetes and too little movement. What the numbers say about our health in the US, Europe and the Gulf, and small habits that help.</p><span class="bmeta">4 Nov 2026 · 7 min read</span></a></div>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Have a project in mind? Let's talk.</h2>
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <p>Tell me a little about what you're building and when you'd like to launch. I usually reply within a day or two.</p>
+        <div class="mail"><span id="email">murogokellen990@gmail.com</span><button class="copy" type="button" id="copyBtn">Copy</button></div>
+        <ul class="socials">
+          <li><a href="https://www.instagram.com/kellenkelly254/" target="_blank" rel="noopener">Instagram <span>@kellenkelly254</span></a></li>
+          <li><a href="https://www.facebook.com/karenmamake.alina.3/" target="_blank" rel="noopener">Facebook <span>Kellen Kelly</span></a></li>
+          <li><a href="https://x.com/Kellenkelly990" target="_blank" rel="noopener">X <span>@Kellenkelly990</span></a></li>
+          <li><a href="https://www.linkedin.com/in/kellen-murogo-b88b592a4/" target="_blank" rel="noopener">LinkedIn <span>Kellen Murogo</span></a></li>
+        </ul>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="emailInput">Email</label>
+          <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="What are you working on?" required></textarea>
+        </div>
+        <div class="hero-row">
+          <button class="btn" type="submit">Send message</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Kellen Kelly</span>
+    <span>Designed &amp; built with care</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const copyBtn = document.getElementById('copyBtn');
+copyBtn.addEventListener('click', () => {
+  const text = document.getElementById('email').textContent;
+  const done = () => { copyBtn.textContent = 'Copied'; setTimeout(() => copyBtn.textContent = 'Copy', 1800); };
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    copyBtn.textContent = 'Selected';
+    setTimeout(() => copyBtn.textContent = 'Copy', 1800);
+  };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+});
+
+const form = document.getElementById('contactForm');
+const note = document.getElementById('formNote');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let firstBad = null;
+  form.querySelectorAll('input, textarea').forEach(el => {
+    const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value.trim()));
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    if (bad && !firstBad) firstBad = el;
+  });
+  if (firstBad) {
+    note.className = 'form-note err';
+    note.textContent = 'Please fill in your name, a valid email and a message.';
+    firstBad.focus();
+    return;
+  }
+  note.className = 'form-note ok';
+  note.textContent = 'Thanks, ' + form.name.value.trim().split(' ')[0] + '! Your message is ready. For now, please also email it to the address on the left.';
+  form.reset();
+  form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+});
+</script>
+
+</body></html>
+</body></html>
