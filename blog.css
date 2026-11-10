@@ -99,7 +99,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.
 .plug{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;margin-block:44px 8px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;transition:border-color .3s, transform .3s}
 .plug > *{min-width:0}
 .plug:hover{border-color:#3a4452;transform:translateY(-3px)}
-.plug img{display:block;width:120px;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:9px;max-width:100%}
+.plug img{display:block;width:120px;height:auto;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:9px;max-width:100%}
 .plug h3{font-size:1.2rem;font-weight:700;margin:6px 0 4px}
 .plug p{margin:0;color:var(--muted);font-size:.95rem}
 .plug .go{display:inline-block;margin-top:10px;font:600 .9rem/1 var(--body);color:var(--accent)}
