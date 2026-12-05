@@ -32,23 +32,7 @@ a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto}
 .col{max-width:680px;margin:0 auto}
 
-/* bar */
-header.bar{
-  position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;
-  background:color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  padding-left:max(16px, env(safe-area-inset-left, 0px));
-  padding-right:max(16px, env(safe-area-inset-right, 0px));
-}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.logo{font:700 1.1rem/1 var(--display);text-decoration:none;letter-spacing:-.01em}
-.logo span{color:var(--accent)}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-nav a{font:500 .9rem/1 var(--body);color:var(--muted);text-decoration:none;transition:color .2s}
-nav a:hover,nav a[aria-current="page"]{color:var(--fg)}
+/* bar + navigation: see nav.css */
 
 .eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
@@ -124,7 +108,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .more-grid{grid-template-columns:1fr}
 }
 @media (max-width: 480px){
-  nav ul{gap:14px}
   .plug{grid-template-columns:1fr}
   .plug img{width:100%;aspect-ratio:16/10}
 }
