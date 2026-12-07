@@ -1,0 +1,61 @@
+/* nav.css — the one shared site header (logo + navigation).
+   Used by index.html, blog.html and every blog-*.html article.
+   Colours and fonts come from the variables each page already defines
+   (--bg, --fg, --muted, --line, --accent, --display, --body). */
+
+/* The bar: sticky at the top, blurred see-through background */
+header.bar{
+  position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font:700 1.1rem/1 var(--display);text-decoration:none;letter-spacing:-.01em;color:var(--fg)}
+.logo span{color:var(--accent)}
+
+/* Links (desktop: one row) */
+.site-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.site-nav a{
+  position:relative;display:inline-block;padding-block:6px;
+  font:500 .9rem/1 var(--body);color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.site-nav a:hover{color:var(--fg)}
+.site-nav a:focus-visible,.nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* Active page: brighter text + a thin amber line under it */
+.site-nav a[aria-current="page"]{color:var(--fg)}
+.site-nav a[aria-current="page"]::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--accent);
+}
+
+/* Menu button: hidden on wide screens */
+.nav-toggle{
+  display:none;align-items:center;justify-content:center;
+  width:44px;height:44px;margin:-8px -10px -8px 0;padding:0;
+  background:transparent;border:0;border-radius:8px;color:var(--fg);cursor:pointer;
+}
+.nav-toggle svg{display:block}
+.nav-toggle .i-close{display:none}
+.nav-toggle[aria-expanded="true"] .i-open{display:none}
+.nav-toggle[aria-expanded="true"] .i-close{display:block}
+
+/* Phones: the links fold into a panel that drops down under the bar */
+@media (max-width: 600px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:var(--bg);border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(0,0,0,.35);
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:0;padding:6px max(16px, env(safe-area-inset-left, 0px)) 12px}
+  .site-nav li + li{border-top:1px solid var(--line)}
+  .site-nav a{display:flex;align-items:center;min-height:48px;padding:0;font-size:1rem}
+  .site-nav a[aria-current="page"]{color:var(--accent)}
+  .site-nav a[aria-current="page"]::after{display:none}
+}

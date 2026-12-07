@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="nav.css">
 <style>
 /* Layout: one narrow reading column, a sticky top bar, sections separated by space rather than boxes; one amber accent. */
 :root{
@@ -54,23 +55,6 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto}
 
-/* nav */
-header.bar{
-  position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;
-  background:color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  padding-left:max(16px, env(safe-area-inset-left, 0px));
-  padding-right:max(16px, env(safe-area-inset-right, 0px));
-}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.logo{font:700 1.1rem/1 var(--display);text-decoration:none;letter-spacing:-.01em}
-.logo span{color:var(--accent)}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-nav a{font:500 .9rem/1 var(--body);color:var(--muted);text-decoration:none;transition:color .2s}
-nav a:hover{color:var(--fg)}
 
 section{padding-block:clamp(72px, 11vw, 128px)}
 .eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
@@ -197,8 +181,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .projects{grid-template-columns:1fr 1fr}
 }
 @media (max-width: 600px){
-  nav ul{gap:14px}
-  nav li.hide-sm{display:none}
   .projects{grid-template-columns:1fr}
   .projects .card:last-child{grid-column:auto}
 }
@@ -210,13 +192,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="#top">kellen<span>.</span>kelly</a>
-    <nav aria-label="Sections">
+    <a class="logo" href="index.html">kellen<span>.</span>kelly</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li class="hide-sm"><a href="#contact">Contact</a></li>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="index.html#work" data-nav="shop">Shop</a></li>
+        <li><a href="blog.html" data-nav="blog">Blog</a></li>
+        <li><a href="index.html#about" data-nav="about">About</a></li>
+        <li><a href="index.html#contact" data-nav="contact">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -537,5 +524,6 @@ form.addEventListener('submit', (e) => {
 
 <script src="share.js" defer></script>
 <script src="product-share.js" defer></script>
+<script src="nav.js" defer></script>
 </body></html>
 </body></html>

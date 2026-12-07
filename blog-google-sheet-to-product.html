@@ -6,15 +6,27 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="nav.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico">
-</head><body><header class="bar"><div class="wrap">
-<a class="logo" href="index.html">kellen<span>.</span>kelly</a>
-<nav aria-label="Site"><ul>
-<li><a href="index.html#work">Work</a></li>
-<li><a href="blog.html" aria-current="page">Blog</a></li>
-<li><a href="index.html#contact">Contact</a></li>
-</ul></nav></div></header>
+</head><body><header class="bar">
+  <div class="wrap">
+    <a class="logo" href="index.html">kellen<span>.</span>kelly</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="index.html#work" data-nav="shop">Shop</a></li>
+        <li><a href="blog.html" data-nav="blog">Blog</a></li>
+        <li><a href="index.html#about" data-nav="about">About</a></li>
+        <li><a href="index.html#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 <main class="col">
 <header class="article-head">
 <a class="back" href="blog.html">&larr; All posts</a>
@@ -64,4 +76,5 @@
 </main>
 <footer><div class="wrap"><span>&copy; 2026 Kellen Kelly</span><span>Notes from a digital products creator</span></div></footer>
 <script src="share.js" defer></script>
+<script src="nav.js" defer></script>
 </body></html>
