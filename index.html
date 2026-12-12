@@ -24,21 +24,24 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="nav.css">
 <style>
-/* Layout: one narrow reading column, a sticky top bar, sections separated by space rather than boxes; one amber accent. */
+/* Warm, dark "evening reading lamp" palette: espresso ground, paper-white ink, one amber accent.
+   The product covers carry the colour; the page stays quiet around them. */
 :root{
-  --bg:#0e1116;
-  --surface:#151a21;
-  --line:#242b35;
-  --fg:#e8ebf0;
-  --muted:#8b95a5;
+  --bg:#15110d;
+  --surface:#1e1813;
+  --line:#33291f;
+  --fg:#f6eee4;
+  --muted:#b9ab99;
+  --soft:#d8ccbd;
   --accent:#f0a35e;
   --accent-ink:#1a1006;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Figtree", "Segoe UI", system-ui, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --mono:var(--body);
+  --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -51,144 +54,161 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
-a{color:inherit}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit;text-underline-offset:.2em}
+p{text-wrap:pretty}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto}
+.wrap{max-width:1120px;margin:0 auto}
 
-
-section{padding-block:clamp(72px, 11vw, 128px)}
-.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+section{padding-block:clamp(72px, 10vw, 120px)}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 h2{font-weight:700;font-size:clamp(2rem, 4.5vw, 2.9rem);line-height:1.08;letter-spacing:-.02em}
 
-/* hero */
-.hero{padding-block:clamp(80px, 14vw, 160px) clamp(64px, 10vw, 112px)}
-.status{display:inline-flex;align-items:center;gap:10px;font:400 .82rem/1 var(--mono);color:var(--muted);
-  border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:32px}
-.status i{width:8px;height:8px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 4px rgba(95,211,141,.15)}
-.hero h1{font-weight:800;font-size:clamp(3rem, 10vw, 6.6rem);line-height:.96;letter-spacing:-.035em}
-.hero h1 .accent{color:var(--accent)}
-.hero p.lede{max-width:34ch;font-size:clamp(1.15rem, 2.2vw, 1.4rem);line-height:1.5;color:var(--muted);margin:28px 0 40px}
+/* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--body);text-decoration:none;
   background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:16px 24px;cursor:pointer;
-  transition:transform .25s ease, box-shadow .25s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
-.btn svg{transition:transform .25s ease}
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), background-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(0,0,0,.8)}
+.btn:disabled{opacity:.6;cursor:progress;transform:none;box-shadow:none}
+.btn svg{transition:transform .3s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
+.btn-quiet{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-quiet:hover{background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}
 .hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
-.hero-row .ghost{font:500 .95rem/1 var(--body);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:color .2s,border-color .2s}
-.hero-row .ghost:hover{color:var(--fg);border-color:var(--fg)}
+.ghost{font:500 .98rem/1 var(--body);color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:5px;transition:color .2s,border-color .2s}
+.ghost:hover{color:var(--fg);border-color:var(--accent)}
+
+/* hero: words on the left, the actual products on the right */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px, 6vw, 80px);align-items:center;
+  padding-block:clamp(56px, 9vw, 112px) clamp(64px, 9vw, 104px)}
+.hero h1{font-weight:800;font-size:clamp(2.9rem, 7vw, 5.4rem);line-height:.98;letter-spacing:-.035em}
+.hero h1 .accent{color:var(--accent)}
+.hero .lede{max-width:36ch;font-size:clamp(1.12rem, 1.9vw, 1.3rem);line-height:1.55;color:var(--soft);margin:26px 0 36px}
+.news{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:40px;color:var(--soft);text-decoration:none;font-size:.95rem;transition:color .2s}
+.news span{font-weight:600;color:var(--accent)}
+.news:hover{color:var(--fg)}
+
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px, 1.8vw, 20px)}
+.shelf a{display:block;border-radius:14px;overflow:hidden;background:var(--surface);
+  box-shadow:0 22px 40px -22px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.25);
+  animation:settle 1s var(--ease) both;transition:transform .4s var(--ease), box-shadow .4s var(--ease)}
+.shelf a:nth-child(even){translate:0 clamp(20px, 4vw, 48px)}
+.shelf a:nth-child(2){animation-delay:.08s}.shelf a:nth-child(3){animation-delay:.16s}.shelf a:nth-child(4){animation-delay:.24s}
+.shelf a:hover{transform:translateY(-6px);box-shadow:0 30px 48px -24px rgba(0,0,0,.9), 0 0 0 1px var(--accent)}
+.shelf img{display:block;width:100%;height:auto;aspect-ratio:1}
+@keyframes settle{from{opacity:.001;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px, 7vw, 88px);margin-top:40px}
 .about-grid > *{min-width:0}
-.about-copy p{max-width:62ch;color:#c4cad4;margin:0 0 1.1em}
+.about-copy p{max-width:62ch;color:var(--soft);margin:0 0 1.1em}
 .timeline{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;border-left:1px solid var(--line)}
-.timeline li{padding-left:20px;position:relative}
+.timeline li{padding-left:20px;position:relative;color:var(--soft)}
 .timeline li::before{content:"";position:absolute;left:-4px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .timeline li:last-child::before{background:var(--accent)}
-.timeline .yr{font:500 .78rem/1 var(--mono);color:var(--muted);display:block;margin-bottom:4px;font-variant-numeric:tabular-nums}
-.skills h3{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.timeline .yr{font:600 .85rem/1 var(--body);color:var(--fg);display:block;margin-bottom:6px}
+.skills h3{font:600 .95rem/1.2 var(--body);color:var(--fg);margin:0 0 14px}
 .skills + .skills{margin-top:32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:400 .85rem/1 var(--mono);padding:9px 12px;border:1px solid var(--line);border-radius:8px;color:var(--fg);transition:border-color .2s,color .2s}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip{font:500 .88rem/1 var(--body);padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:var(--soft);background:var(--surface)}
 
-/* projects */
-.proj-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:44px}
-.proj-head p{color:var(--muted);max-width:38ch;margin:0}
-.projects{display:grid;grid-template-columns:repeat(2, 1fr);gap:24px}
-.card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;
+/* shop */
+.proj-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:44px}
+.proj-head p{color:var(--muted);max-width:42ch;margin:0}
+.projects{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;position:relative;
   border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);
-  transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s}
-.card:hover{transform:translateY(-6px);border-color:#3a4452}
-.thumb{aspect-ratio:4/3;max-width:100%;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.thumb .win{position:absolute;inset:18% 12% -6% 12%;border-radius:10px 10px 0 0;background:var(--bg);border:1px solid rgba(255,255,255,.08);
-  transition:transform .45s cubic-bezier(.2,.7,.2,1);padding:12px}
-.card:hover .thumb .win{transform:translateY(-6%)}
-.book{position:absolute;left:50%;top:14%;bottom:-4%;width:52%;transform:translateX(-50%);border-radius:4px 10px 10px 4px;padding:18px 14px 14px 20px;display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid rgba(255,255,255,.1);box-shadow:inset 6px 0 0 rgba(255,255,255,.06),0 20px 40px -18px rgba(0,0,0,.8);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.card:hover .book{transform:translateX(-50%) translateY(-6%) rotate(-2deg)}
-.b-kind{font:500 .6rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.b-title{font:700 clamp(.95rem,1.6vw,1.15rem)/1.1 var(--display);color:var(--fg);text-wrap:balance}
-.b-by{margin-top:auto;font:400 .62rem/1 var(--mono);color:var(--muted)}
-.buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font:600 .92rem/1 var(--body);background:var(--accent);color:var(--accent-ink);border-radius:9px;padding:12px 16px;transition:box-shadow .25s}
-.card:hover .buy{box-shadow:0 8px 24px -10px var(--accent)}
-.buy svg{transition:transform .25s}
-.card:hover .buy svg{transform:translateX(3px)}
-.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  transition:transform .4s var(--ease), border-color .3s, box-shadow .4s var(--ease)}
+.card:hover{transform:translateY(-4px);border-color:#4a3c2e;box-shadow:0 24px 40px -28px rgba(0,0,0,.9)}
+.thumb{aspect-ratio:1;position:relative;overflow:hidden;background:#241c16}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .card:hover .cover{transform:scale(1.04)}
-.soon{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;font:500 .85rem/1 var(--mono);color:var(--muted);border:1px dashed var(--line);border-radius:9px;padding:12px 16px}
-.dots{display:flex;gap:5px;margin-bottom:12px}
-.dots b{width:7px;height:7px;border-radius:50%;background:var(--line)}
-.ln{height:7px;border-radius:4px;background:var(--line);margin-bottom:8px}
-.t1{background:radial-gradient(120% 90% at 0% 0%, #2c3b52 0%, #161c25 70%)}
-.t2{background:radial-gradient(120% 90% at 100% 0%, #4a3220 0%, #1a1714 70%)}
-.t3{background:radial-gradient(120% 90% at 50% 0%, #1f3d3a 0%, #121a1a 70%)}
-.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card-body .idx{font:500 .75rem/1 var(--mono);color:var(--muted)}
-.card-body h3{font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
-.card-body p{margin:0;color:var(--muted);font-size:.97rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
-.tags span{font:400 .72rem/1 var(--mono);color:var(--muted);background:var(--bg);border-radius:6px;padding:6px 8px}
-
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body .idx{font:500 .8rem/1.3 var(--body);color:var(--muted)}
+.card-body h3{font-weight:700;font-size:1.15rem;line-height:1.2;letter-spacing:-.01em}
+.card-body p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:none}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;
+  border-top:1px solid var(--line);font:600 .92rem/1.2 var(--body);color:var(--accent)}
+.buy{flex-wrap:wrap}
+.price{color:var(--fg);font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.buy-l{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.buy svg{flex:none;transition:transform .3s var(--ease)}
+.card:hover .buy svg{transform:translateX(3px)}
+.shop-all{display:flex;justify-content:center;margin:44px 0 0}
+.share{padding-block:28px 0;margin-top:56px}
+.share h2{font:600 1.05rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--fg)}
 
 /* blog teaser */
-.ghost-link{font:500 .95rem/1 var(--body);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:color .2s,border-color .2s}
-.ghost-link:hover{color:var(--fg);border-color:var(--fg)}
-.bposts{display:grid;grid-template-columns:repeat(3, 1fr);gap:24px}
-.bpost{display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:border-color .3s, transform .3s}
-.bpost:hover{border-color:#3a4452;transform:translateY(-4px)}
+.ghost-link{font:500 .98rem/1 var(--body);color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:5px;transition:color .2s,border-color .2s}
+.ghost-link:hover{color:var(--fg);border-color:var(--accent)}
+.bposts{display:grid;grid-template-columns:repeat(3, 1fr);gap:20px}
+.bpost{display:flex;flex-direction:column;gap:12px;min-width:0;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color .3s, transform .4s var(--ease)}
+.bpost:hover{border-color:#4a3c2e;transform:translateY(-4px)}
 .bpost:hover h3{color:var(--accent)}
-.bcat{font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bcat{font:600 .82rem/1 var(--body);color:var(--accent)}
 .bpost h3{font-weight:700;font-size:1.25rem;line-height:1.2;letter-spacing:-.01em;transition:color .2s}
 .bpost p{margin:0;color:var(--muted);font-size:.95rem}
-.bmeta{margin-top:auto;padding-top:8px;font:400 .78rem/1 var(--mono);color:var(--muted)}
-@media (max-width: 860px){.bposts{grid-template-columns:1fr}}
+.bmeta{margin-top:auto;padding-top:8px;font:400 .85rem/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px, 7vw, 88px);margin-top:40px}
 .contact-grid > *{min-width:0}
-.contact-copy p{color:var(--muted);max-width:40ch;margin:0 0 28px}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:500 1rem/1.3 var(--mono);margin-bottom:32px;user-select:all}
-.copy{font:500 .78rem/1 var(--mono);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;user-select:none;transition:color .2s,border-color .2s}
-.copy:hover{color:var(--fg);border-color:var(--muted)}
-.socials{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-.socials a{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;transition:color .2s,padding .25s}
-.socials a span{font:400 .82rem/1 var(--mono);color:var(--muted)}
+.contact-copy p{color:var(--soft);max-width:40ch;margin:0 0 28px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 1.05rem/1.3 var(--body);margin-bottom:32px;overflow-wrap:anywhere}
+.mail span{user-select:all}
+.copy{font:500 .82rem/1 var(--body);background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;transition:color .2s,border-color .2s}
+.copy:hover{color:var(--fg);border-color:var(--accent)}
+.socials{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.socials a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;transition:color .2s,padding .3s var(--ease)}
+.socials a span{font:400 .9rem/1 var(--body);color:var(--muted)}
 .socials a:hover{color:var(--accent);padding-left:8px}
 form{display:grid;gap:18px}
 .field{display:grid;gap:8px}
-label{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-input,textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--fg);background:var(--surface);
+label{font:600 .9rem/1 var(--body);color:var(--soft)}
+input,textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--fg);background:var(--surface);caret-color:var(--accent);
   border:1px solid var(--line);border-radius:10px;padding:14px 16px;transition:border-color .2s, box-shadow .2s}
+::placeholder{color:#a3937f;opacity:1}
 textarea{min-height:150px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,163,94,.18)}
-input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#e07070}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,163,94,.2)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#e58a7a}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-note{font-size:.92rem;color:var(--muted);min-height:1.4em;margin:0}
-.form-note.ok{color:#5fd38d}
-.form-note.err{color:#e88b8b}
+.form-note{font-size:.95rem;color:var(--muted);min-height:1.4em;margin:0}
+.form-note.ok{color:#8fd4a4}
+.form-note.err{color:#f0a090}
 
-footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font:400 .82rem/1.5 var(--mono)}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font:400 .9rem/1.5 var(--body)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--soft)}
 
 /* load-in: starts visible, only lifts slightly */
 @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
-.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise{animation:rise .9s var(--ease) both}
 .rise.d2{animation-delay:.08s}.rise.d3{animation-delay:.16s}.rise.d4{animation-delay:.24s}
 
-@media (max-width: 860px){
-  .about-grid,.contact-grid{grid-template-columns:1fr}
-  .projects{grid-template-columns:1fr 1fr}
+@media (max-width: 1000px){
+  .projects{grid-template-columns:repeat(3, minmax(0,1fr))}
 }
-@media (max-width: 600px){
-  .projects{grid-template-columns:1fr}
-  .projects .card:last-child{grid-column:auto}
+@media (max-width: 860px){
+  .hero{grid-template-columns:1fr}
+  .shelf{max-width:520px}
+  .shelf a:nth-child(even){translate:none}
+  .about-grid,.contact-grid,.bposts{grid-template-columns:1fr}
+  .projects{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 480px){
+  .projects{gap:12px}
+  .card-body{padding:14px 14px 16px}
+  .card-body h3{font-size:1rem}
+  .card-body p{display:none}
+  .buy{font-size:.85rem}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
 </style>
 
 <header class="bar">
@@ -212,20 +232,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <main class="wrap" id="top">
   <section class="hero">
-    <div class="status rise"><i></i>Ebooks · Planners · Coloring books · Kids' stories</div>
-    <h1 class="rise d2">Hi, I'm Kellen.<br><span class="accent">I make books people use.</span></h1>
-    <p class="lede rise d3">A digital products creator making cookbooks, budget planners, coloring books and kids' stories that families come back to.</p>
-    <div class="hero-row rise d4">
-      <a class="btn" href="#work">View My Work
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="ghost" href="#contact">Get in touch</a>
-      <a class="ghost" href="blog-bellas-little-bakery.html">New on the blog: Why paper play still matters &rarr;</a>
+    <div class="hero-copy">
+      <h1 class="rise">Hi, I'm Kellen.<br><span class="accent">I make books people use.</span></h1>
+      <p class="lede rise d2">A digital products creator making cookbooks, budget planners, coloring books and kids' stories that families come back to.</p>
+      <div class="hero-row rise d3">
+        <a class="btn" href="#work">Shop the collection
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ghost" href="#contact">Get in touch</a>
+      </div>
+      <a class="news rise d4" href="blog-bellas-little-bakery.html"><span>New on the blog</span>Why paper play still matters &rarr;</a>
+    </div>
+    <div class="shelf" aria-label="A few of my products">
+      <a href="https://murogokellen.gumroad.com/l/north-pole-adventure-bundle" target="_blank" rel="noopener"><img src="np/bundle-card.jpg" alt="The North Pole Adventure Bundle" width="900" height="900" fetchpriority="high"></a>
+      <a href="https://murogokellen.gumroad.com/l/bellas-little-bakery" target="_blank" rel="noopener"><img src="bellas-little-bakery-cover.jpg" alt="Bella's Little Bakery paper playset" width="900" height="900"></a>
+      <a href="https://murogokellen.gumroad.com/l/crystal-winter" target="_blank" rel="noopener"><img src="crystal-cover.jpg" alt="Crystal Winter adult coloring book" width="900" height="900"></a>
+      <a href="https://murogokellen.gumroad.com/l/adokj" target="_blank" rel="noopener"><img src="moonlit-cover.jpg" alt="Moonlit Manifestation Journal" width="900" height="900"></a>
     </div>
   </section>
 
   <section id="about">
-    <p class="eyebrow">About me</p>
     <h2>From a page of ideas to books on real shelves and screens.</h2>
     <div class="about-grid">
       <div class="about-copy">
@@ -259,211 +285,48 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   <section id="work">
     <div class="proj-head">
-      <div>
-        <p class="eyebrow">Selected work</p>
-        <h2>Books &amp; printables</h2>
-      </div>
+      <h2>Books &amp; printables</h2>
       <p>A few of my favourite products. Each one is made to be read, cooked from, colored in, or planned with.</p>
     </div>
     <div class="projects">
       <a class="card" href="https://murogokellen.gumroad.com/l/north-pole-adventure-bundle" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="np/bundle-card.jpg" alt="The North Pole Adventure Bundle: three printable Christmas activity packs for kids" width="900" height="900" loading="lazy"></div>
+        <div class="thumb t3"><img class="cover" src="np/bundle-card.jpg" alt="The North Pole Adventure Bundle: three printable Christmas activity packs for kids" width="900" height="900"></div>
         <div class="card-body">
           <span class="idx">Printable bundle · 3 packs</span>
           <h3>The North Pole Adventure Bundle</h3>
           <p>All three North Pole printables together: the Passport, Elf Academy and the Escape Room. A whole December of screen-free fun for ages 4–12.</p>
           <div class="tags"><span>85 pages</span><span>Letter &amp; A4</span><span>Save 26%</span></div>
-          <span class="buy">Buy on Gumroad · $19.99 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/escape-from-the-north-pole" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="np/escape-card.jpg" alt="Escape from the North Pole printable escape room: a golden gear lock on an old wooden workshop door" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Printable escape room · PDF</span>
-          <h3>Escape from the North Pole</h3>
-          <p>Locked in Santa's Toy Vault! Seven puzzles reveal seven digits to open the Grumbling Gear Lock. Hint cards, Game Master guide and a tested answer key.</p>
-          <div class="tags"><span>Ages 7–12</span><span>45–60 min</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $11.99 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/elf-academy" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="np/academy-card.jpg" alt="Santa's Little Helper Academy printable elf training pack: three young elves outside a snowy workshop" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Printable activity pack · PDF</span>
-          <h3>Santa's Little Helper Academy</h3>
-          <p>Elf training in seven lessons: design a toy, care for reindeer, count cookies, dress a paper elf and spread kindness, then graduate with a certificate.</p>
-          <div class="tags"><span>Ages 4–9</span><span>28 pages</span><span>2 editions</span></div>
-          <span class="buy">Buy on Gumroad · $7.99 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/north-pole-passport" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="np/passport-card.jpg" alt="My North Pole Passport printable: children waving at a red steam train under the Northern Lights" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Printable activity pack · PDF</span>
-          <h3>My North Pole Passport</h3>
-          <p>A pretend trip to Santa's village: fill in a passport, board the North Pole Express, solve ten puzzle stops and collect ten stamps.</p>
-          <div class="tags"><span>Ages 4–9</span><span>27 pages</span><span>2 editions</span></div>
-          <span class="buy">Buy on Gumroad · $6.99 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/adokj" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="moonlit-cover.jpg" alt="Moonlit Manifestation Journal cover: plum and gold celestial design with a crescent moon, roses and a sealed envelope" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Printable journal · PDF</span>
-          <h3>Moonlit Manifestation Journal</h3>
-          <p>A 30-day guided journal for intention, gratitude and gentle action. Ten calm minutes a day, weekly reflections, a vision board and a letter to your future self.</p>
-          <div class="tags"><span>49 pages</span><span>Letter &amp; A4</span><span>2 editions</span></div>
-          <span class="buy">Buy on Gumroad · $9 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="buy"><span class="price">$19.99</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
       <a class="card" href="https://murogokellen.gumroad.com/l/bellas-little-bakery" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="bellas-little-bakery-cover.jpg" alt="Bella's Little Bakery printable 3D paper bakery playset: open-front room with pink striped walls and a pink checkerboard floor" width="900" height="900" loading="lazy"></div>
+        <div class="thumb t3"><img class="cover" src="bellas-little-bakery-cover.jpg" alt="Bella's Little Bakery printable 3D paper bakery playset: open-front room with pink striped walls and a pink checkerboard floor" width="900" height="900"></div>
         <div class="card-body">
           <span class="idx">Kids' paper craft · PDF</span>
           <h3>Bella's Little Bakery</h3>
           <p>Print, cut, fold and build an open-front paper bakery, then play shop with Bella and her friends. Furniture, standees, food cutouts and 8 learning pages.</p>
           <div class="tags"><span>Ages 5&#8211;9</span><span>3D paper playset</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $6.99 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="buy"><span class="price">$6.99</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
       <a class="card" href="https://murogokellen.gumroad.com/l/Christmas-cookies" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="christmas-cookies-cover.jpg" alt="Cozy Christmas Cookies mini cookbook: 8 classic Christmas cookie recipes" width="900" height="900" loading="lazy"></div>
+        <div class="thumb t3"><img class="cover" src="christmas-cookies-cover.jpg" alt="Cozy Christmas Cookies mini cookbook: 8 classic Christmas cookie recipes" width="900" height="900"></div>
         <div class="card-body">
           <span class="idx">Mini cookbook · PDF</span>
           <h3>Cozy Christmas Cookies</h3>
           <p>Snow outside, cookies inside. 8 classic Christmas cookie recipes plus easy icing, a 7-day baking plan and printable gift labels.</p>
           <div class="tags"><span>8 recipes</span><span>Metric &amp; cups</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $5 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="buy"><span class="price">$5</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/vownyj" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="https://public-files.gumroad.com/cadb1ahghoi4j2u06gjbvdnqs49r" alt="Christmas Morning Present Hunt printable clue cards for kids" width="900" height="900" loading="lazy" referrerpolicy="no-referrer"></div>
-        <div class="card-body">
-          <span class="idx">Christmas game · PDF</span>
-          <h3>Christmas Morning Present Hunt</h3>
-          <p>12 rhyming clue cards with festive missions that lead kids around the house to their big present. Gift tags, a parent checklist and a certificate included.</p>
-          <div class="tags"><span>Ages 4&#8211;10</span><span>10 pages</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $2 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/christmas-bingo" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="https://public-files.gumroad.com/hx4tkdxlegdue4wnleyt1oq1o20q" alt="Family Christmas Bingo printable picture bingo cards" width="900" height="900" loading="lazy" referrerpolicy="no-referrer"></div>
-        <div class="card-body">
-          <span class="idx">Family game · PDF</span>
-          <h3>Family Christmas Bingo</h3>
-          <p>10 picture bingo cards with Santa, reindeer, snowmen and cocoa, plus 30 calling cards. Every square has a picture and a word, so little ones can play too.</p>
-          <div class="tags"><span>Ages 3+</span><span>14 pages</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $2 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/reindeer-food" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="https://public-files.gumroad.com/7ddiz3xdns74n1nnbj1u6lzum4qn" alt="Magic Reindeer Food printable bag toppers for Christmas Eve" width="900" height="900" loading="lazy" referrerpolicy="no-referrer"></div>
-        <div class="card-body">
-          <span class="idx">Christmas Eve printable · PDF</span>
-          <h3>Magic Reindeer Food Bag Toppers</h3>
-          <p>6 reindeer bag topper designs with a poem, a wildlife-friendly recipe with no glitter, and 12 mini gift tags. A sweet Christmas Eve tradition.</p>
-          <div class="tags"><span>5 pages</span><span>Party favors</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $1 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/lcwdup" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="https://public-files.gumroad.com/ehcruit34rgisgmkpfsnxp4u052n" alt="Santa's Busy Workshop Christmas coloring storybook cover with elves Pip and Holly" width="900" height="900" loading="lazy" referrerpolicy="no-referrer"></div>
-        <div class="card-body">
-          <span class="idx">Coloring storybook · PDF</span>
-          <h3>Santa's Busy Workshop</h3>
-          <p>Color your way through Santa's busy week with elves Pip &amp; Holly. 20 coloring pages, each with a line of the story, plus a letter to Santa and a certificate.</p>
-          <div class="tags"><span>Ages 4&#8211;8</span><span>25 pages</span><span>US Letter</span></div>
-          <span class="buy">Buy on Gumroad · $3 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/nye-countdown-hunt" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="https://public-files.gumroad.com/rbqbmv23xtffhmdri5uw90iqn9s6" alt="New Year's Eve Countdown Hunt printable clue cards for kids" width="900" height="900" loading="lazy" referrerpolicy="no-referrer"></div>
-        <div class="card-body">
-          <span class="idx">New Year's Eve game · PDF</span>
-          <h3>New Year's Eve Countdown Hunt</h3>
-          <p>12 clue cards with missions and rhyming clues that lead to a midnight surprise, plus hour tags for an all-day countdown and a "My New Year Wishes" page.</p>
-          <div class="tags"><span>Ages 4&#8211;10</span><span>10 pages</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $2 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/snowed-in-cards" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="snowed-in-cards-cover.jpg" alt="Snowed-In Family Activity Cards: 50 printable indoor activity cards in five colours" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Kids' printable · PDF</span>
-          <h3>Snowed-In Family Activity Cards</h3>
-          <p>Snowed in? Pull a card. 50 indoor activities in five colour-coded sets, plus a Snow Day Jar label and a &#8220;We did it!&#8221; tick sheet.</p>
-          <div class="tags"><span>50 cards</span><span>Ages 3&#8211;10</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $4 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/advent-calendar" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="advent-calendar-cover.jpg" alt="Christmas Countdown Advent Calendar: 24 printable family activity cards" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Christmas printable · PDF</span>
-          <h3>Christmas Countdown Advent Calendar</h3>
-          <p>24 days, 24 family moments. Printable activity cards for 1&#8211;24 December, plus blank cards, number tags and a colour-in countdown chart.</p>
-          <div class="tags"><span>24 cards</span><span>Print &amp; cut</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $4 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/christmas-planner" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="christmas-planner-cover.jpg" alt="Christmas Gift and Budget Planner: green cover with holly and planner pages" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Christmas planner · Fillable PDF</span>
-          <h3>Christmas Gift &amp; Budget Planner</h3>
-          <p>Enjoy Christmas without a January money hangover. Budget, gift lists, card list, dinner and food planner, December calendar and a Christmas week plan.</p>
-          <div class="tags"><span>13 pages</span><span>Fillable</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $5 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/letters-from-santa" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="letters-from-santa-cover.jpg" alt="Letters from Santa Kit: printable Dear Santa letters, Santa reply letter and Nice List certificate" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Christmas printable · PDF</span>
-          <h3>Letters from Santa Kit</h3>
-          <p>Your child writes to Santa, and Santa writes back. Dear Santa letters, a wish list, a personal Santa reply, a Nice List certificate and reindeer food labels.</p>
-          <div class="tags"><span>7 pages</span><span>Type &amp; print</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $5 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/90-day-reset" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="90-day-reset-cover.jpg" alt="The 90-Day Reset journal for men: navy cover with a copper rising sun" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Men's journal · Fillable PDF</span>
-          <h3>The 90-Day Reset</h3>
-          <p>Stop restarting every Monday. A 90-day guided journal in three phases (Clear, Build, Lock in) with daily pages, weekly reviews and habit trackers.</p>
-          <div class="tags"><span>133 pages</span><span>Fillable</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $12 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/winter-activity-pack" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="winter-activity-pack-cover.jpg" alt="Kids' Winter Wonderland Activity Pack: printable winter colouring pages, mazes and word searches" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Kids' printable · PDF</span>
-          <h3>Winter Wonderland Activity Pack</h3>
-          <p>21 printable pages to keep kids aged 4&#8211;8 busy on cold, dark days: colouring, mazes, word searches, dot-to-dots, tracing and spot the difference.</p>
-          <div class="tags"><span>21 pages</span><span>Ages 4&#8211;8</span><span>Letter &amp; A4</span></div>
-          <span class="buy">Buy on Gumroad · $5 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/Santas-magic-key" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="santas-magic-key-cover.jpg" alt="Santa's Magic Key printable Christmas door tags in red, navy and green with a gold key" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Christmas printable · PDF</span>
-          <h3>Santa&#8217;s Magic Key Tags</h3>
-          <p>No chimney? No problem. Printable magic key tags to hang on the front door on Christmas Eve, with a Santa poem on the front and the family name on the back.</p>
-          <div class="tags"><span>3 colours</span><span>Letter &amp; A4</span><span>Front &amp; back</span></div>
-          <span class="buy">Buy on Gumroad · $3.50 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/discipline-code" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="discipline-cover.jpg" alt="The Discipline Code journal cover: navy with gold lettering and a compass and mountain emblem" width="900" height="900" loading="lazy"></div>
+      <a class="card" href="https://murogokellen.gumroad.com/l/adokj" target="_blank" rel="noopener">
+        <div class="thumb t3"><img class="cover" src="moonlit-cover.jpg" alt="Moonlit Manifestation Journal cover: plum and gold celestial design with a crescent moon, roses and a sealed envelope" width="900" height="900"></div>
         <div class="card-body">
           <span class="idx">Printable journal · PDF</span>
-          <h3>The Discipline Code</h3>
-          <p>A 30-day personal discipline and accountability journal. Set your standard, plan every day, track your habits and review every week.</p>
-          <div class="tags"><span>40 pages</span><span>Letter &amp; A4</span><span>Instant download</span></div>
-          <span class="buy">Buy on Gumroad · From $10 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Moonlit Manifestation Journal</h3>
+          <p>A 30-day guided journal for intention, gratitude and gentle action. Ten calm minutes a day, weekly reflections, a vision board and a letter to your future self.</p>
+          <div class="tags"><span>49 pages</span><span>Letter &amp; A4</span><span>2 editions</span></div>
+          <span class="buy"><span class="price">$9</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
       <a class="card" href="https://murogokellen.gumroad.com/l/budget-planner" target="_blank" rel="noopener">
@@ -473,7 +336,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <h3>Clear &amp; Calm Budget Planner 2027</h3>
           <p>Plan your money month by month, log your spending, and watch your savings goals, debt payoff and net worth update automatically. Works in any currency.</p>
           <div class="tags"><span>Google Sheets</span><span>18 tabs</span><span>Instant access</span></div>
-          <span class="buy">Buy on Gumroad · $7 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="buy"><span class="price">$7</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
       <a class="card" href="https://murogokellen.gumroad.com/l/crystal-winter" target="_blank" rel="noopener">
@@ -483,7 +346,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <h3>Crystal Winter</h3>
           <p>39 detailed winter designs to color, including crystal animals, frozen castles, cozy cabins and snowy villages. Print at home and color again and again.</p>
           <div class="tags"><span>39 designs</span><span>Letter &amp; A4</span><span>Instant download</span></div>
-          <span class="buy">Buy on Gumroad · $6 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="buy"><span class="price">$6</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
       <a class="card" href="https://murogokellen.gumroad.com/l/cute-animal-friends" target="_blank" rel="noopener">
@@ -493,17 +356,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <h3>Cute Animal Friends</h3>
           <p>38 printable pages of friendly lions, koalas, giraffes, penguins and more for little ones to color. Print at home as many times as you like.</p>
           <div class="tags"><span>38 pages</span><span>Printable</span><span>Instant download</span></div>
-          <span class="buy">Buy on Gumroad · $6 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="https://murogokellen.gumroad.com/l/unicorns-coloring-book" target="_blank" rel="noopener">
-        <div class="thumb t3"><img class="cover" src="https://public-files.gumroad.com/1r3n3mjua5eozpreejh3ctr6phvs" alt="Unicorns Coloring Book for kids cover with cute baby unicorns" width="900" height="900" loading="lazy" referrerpolicy="no-referrer"></div>
-        <div class="card-body">
-          <span class="idx">Coloring book · PDF</span>
-          <h3>Unicorns Coloring Book</h3>
-          <p>14 adorable baby unicorns to color, from a teacup unicorn to one blasting off into space. Big shapes and bold lines for little hands.</p>
-          <div class="tags"><span>Ages 4&#8211;8</span><span>14 pictures</span><span>A4</span></div>
-          <span class="buy">Buy on Gumroad · $3 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="buy"><span class="price">$6</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
       <a class="card" href="https://murogokellen.gumroad.com/l/dtfuq" target="_blank" rel="noopener">
@@ -513,46 +366,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <h3>The Last House on Maple Street</h3>
           <p>A Halloween story of courage and kindness. Every kid on Maple Street knows never to knock on the creepy old house, until one brave kid does.</p>
           <div class="tags"><span>Halloween</span><span>Illustrated</span><span>PDF</span></div>
-          <span class="buy">Buy on Gumroad · $3.50 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-      <a class="card" href="#work">
-        <div class="thumb t2"><img class="cover" src="cookies-cover.jpg" alt="Soft, Crackly &amp; Stuffed cookbook cover showing five broken-open stuffed cookies, next to a phone displaying a s'mores cookie pulled apart" width="900" height="900" loading="lazy"></div>
-        <div class="card-body">
-          <span class="idx">Cookbook · PDF ebook</span>
-          <h3>Soft, Crackly &amp; Stuffed</h3>
-          <p>Five stuffed cookies with gooey centers: chocolate chip, s'mores, peanut butter, cookies &amp; cream and chocolate hazelnut. Beginner-friendly steps in cups and grams.</p>
-          <div class="tags"><span>5 recipes</span><span>24 pages</span><span>Cups &amp; grams</span></div>
-          <span class="soon">Coming soon</span>
-        </div>
-      </a>
-      <a class="card" href="#work">
-        <div class="thumb t3"><div class="book"><span class="b-kind">Coloring &amp; activity</span><span class="b-title">Little Girls, Big Brave Hearts</span><span class="b-by">Kellen Kelly</span></div></div>
-        <div class="card-body">
-          <span class="idx">Coloring book · Ages 4–7</span>
-          <h3>Little Girls, Big Brave Hearts</h3>
-          <p>A coloring and activity book that helps young girls build confidence one page at a time.</p>
-          <div class="tags"><span>Printable</span><span>Activities</span><span>Confidence</span></div>
-          <span class="soon">Coming soon</span>
+          <span class="buy"><span class="price">$3.50</span><span class="buy-l">Buy on Gumroad <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </div>
       </a>
     </div>
+    <p class="shop-all"><a class="btn btn-quiet" href="https://murogokellen.gumroad.com" target="_blank" rel="noopener">See every product on Gumroad <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     <section class="share" data-pin="https://kellenkelly.com/advent-calendar-cover.jpg" aria-label="Share my shop"><h2>Love these? Share my shop</h2><div class="share-row"><button type="button" data-net="facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Facebook</button><button type="button" data-net="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>X (Twitter)</button><button type="button" data-net="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>WhatsApp</button><button type="button" data-net="pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Pinterest</button><button type="button" data-net="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Instagram</button><button type="button" data-net="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>TikTok</button><button type="button" data-net="linkedin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>LinkedIn</button><button type="button" data-net="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copy link</button></div><p class="share-note" role="status" hidden></p></section>
   </section>
 
   <section id="blog">
     <div class="proj-head">
-      <div>
-        <p class="eyebrow">From the blog</p>
-        <h2>Notes from the making side</h2>
-      </div>
+      <h2>Notes from the making side</h2>
       <a class="ghost-link" href="blog.html">All posts &rarr;</a>
     </div>
     <div class="bposts"><a class="bpost" href="blog-bellas-little-bakery.html"><span class="bcat">Creator journey</span><h3>Why paper play still matters: building Bella&#8217;s Little Bakery</h3><p>What a printable paper bakery teaches kids aged 5&#8211;9, from fine motor skills to bakery maths, plus tips for a smooth build.</p><span class="bmeta">6 Dec 2026 · 5 min read</span></a><a class="bpost" href="blog-the-discipline-code.html"><span class="bcat">Life &amp; goals</span><h3>Motivation fades. Discipline is a system.</h3><p>Why motivation keeps letting us down, five habits that build real discipline, and the 30-day journal I made to put them on paper.</p><span class="bmeta">18 Nov 2026 · 6 min read</span></a><a class="bpost" href="blog-am-i-the-problem.html"><span class="bcat">Life &amp; goals</span><h3>Am I the problem? What six months of silence taught me</h3><p>I stopped reaching out to see who would reach back. Here's what the quiet showed me about people, family, boundaries and myself.</p><span class="bmeta">7 Nov 2026 · 9 min read</span></a></div>
   </section>
 
   <section id="contact">
-    <p class="eyebrow">Contact</p>
     <h2>Have a project in mind? Let's talk.</h2>
     <div class="contact-grid">
       <div class="contact-copy">
@@ -654,5 +484,4 @@ form.addEventListener('submit', (e) => {
 <script src="share.js" defer></script>
 <script src="product-share.js" defer></script>
 <script src="nav.js" defer></script>
-</body></html>
 </body></html>
