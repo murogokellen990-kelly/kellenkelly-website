@@ -213,11 +213,8 @@ footer a{color:var(--soft)}
 .signup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding:clamp(28px,4vw,44px);border:1px solid var(--line);border-radius:18px;background:var(--surface)}
 .signup h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
 .signup p{color:var(--soft);margin:12px 0 0;max-width:44ch}
-.signup form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
-.signup input[type=email]{flex:1 1 220px;background:var(--bg)}
-.signup .form-note{flex-basis:100%}
-.signup .form-note:empty{display:none}
-.signup .fine{flex-basis:100%;margin:0;color:var(--muted);font-size:.85rem}
+.follow{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.signup .fine{margin:0;color:var(--muted);font-size:.88rem;max-width:40ch}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* load-in: starts visible, only lifts slightly */
@@ -439,17 +436,12 @@ footer a{color:var(--soft)}
     <div class="signup">
       <div>
         <h2 id="updates-h">Be the first to hear about new printables</h2>
-        <p>One short email when something new launches, plus the occasional seasonal idea. No spam, ever.</p>
+        <p>Follow my shop on Gumroad to get an email when something new launches, plus the occasional seasonal idea. No spam, ever.</p>
       </div>
-      <form id="signupForm" name="updates" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="updates">
-        <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label class="sr-only" for="signupEmail">Email address</label>
-        <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        <button class="btn" type="submit">Keep me posted</button>
-        <p class="form-note" id="signupNote" role="status" aria-live="polite"></p>
-        <p class="fine">Changed your mind later? Reply to any email and I'll take you off the list.</p>
-      </form>
+      <div class="follow">
+        <a class="btn" href="https://murogokellen.gumroad.com" target="_blank" rel="noopener">Follow me on Gumroad <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="fine">Free. Pop your email into the follow box on my Gumroad page, and you can unsubscribe from any email with one click.</p>
+      </div>
     </div>
   </section>
 
@@ -551,38 +543,6 @@ form.addEventListener('submit', (e) => {
   }).finally(() => { btn.disabled = false; });
 });
 
-const sForm = document.getElementById('signupForm');
-const sNote = document.getElementById('signupNote');
-sForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const input = document.getElementById('signupEmail');
-  if (!/^\S+@\S+\.\S+$/.test(input.value.trim())) {
-    input.setAttribute('aria-invalid', 'true');
-    sNote.className = 'form-note err';
-    sNote.textContent = 'Please enter a valid email address.';
-    input.focus();
-    return;
-  }
-  input.setAttribute('aria-invalid', 'false');
-  const btn = sForm.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  sNote.className = 'form-note';
-  sNote.textContent = 'Signing you up...';
-  fetch('/', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-    body: new URLSearchParams(new FormData(sForm)).toString()
-  }).then(res => {
-    if (!res.ok) throw new Error(res.status);
-    sNote.className = 'form-note ok';
-    sNote.textContent = "You're on the list. Thank you!";
-    sForm.reset();
-    input.removeAttribute('aria-invalid');
-  }).catch(() => {
-    sNote.className = 'form-note err';
-    sNote.textContent = 'Sorry, that did not go through. Please try again in a moment.';
-  }).finally(() => { btn.disabled = false; });
-});
 </script>
 
 <script src="share.js" defer></script>
