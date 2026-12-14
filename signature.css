@@ -1,0 +1,96 @@
+/* Kellen Kelly 2.0 — Signature Edition homepage theme.
+   Applied only to the development homepage. The original CSS and assets are preserved. */
+:root {
+  --bg:#FAF6EF;
+  --surface:#FFFFFF;
+  --line:#E5DCCE;
+  --fg:#243D34;
+  --muted:#5B675E;
+  --soft:#44574C;
+  --accent:#8A6835;
+  --accent-ink:#FFFFFF;
+  --display:"Cormorant Garamond", Georgia, serif;
+  --body:"DM Sans", "Segoe UI", sans-serif;
+  --mono:"DM Sans", sans-serif;
+  color-scheme:light;
+}
+body {background:var(--bg); color:var(--fg);font-family:var(--body);}
+body::before {background:var(--bg);}
+::selection {background:#C6A46A;color:#243D34;}
+.wrap {max-width:1190px;}
+section {scroll-margin-top:82px;}
+h1,h2,h3 {letter-spacing:-.018em;}
+h2 {font-size:clamp(2.3rem,4.5vw,3.5rem);line-height:1.06;}
+header.bar {background:color-mix(in srgb,#FAF6EF 94%,transparent);box-shadow:0 5px 24px rgba(36,61,52,.035);}
+.bar .wrap {padding-block:20px;}
+.bar .logo {font-family:var(--display);font-size:1.75rem;letter-spacing:.015em;font-weight:600;}
+.logo span {color:#B69052;}
+.site-nav a {font-weight:600;color:#44574C;}
+.site-nav a[aria-current="page"] {color:#243D34;}
+.site-nav a[aria-current="page"]::after {background:#B69052;}
+.hero {padding-block:clamp(62px,9vw,120px) clamp(54px,8vw,92px);gap:clamp(28px,5vw,70px);grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);}
+.hero-copy {max-width:650px;}
+.hero-kicker {display:block;margin:0 0 20px;color:#795D35;font-size:.74rem;line-height:1.5;font-weight:700;letter-spacing:.24em;text-transform:uppercase;}
+.hero h1 {font-family:var(--display);font-weight:600;font-size:clamp(3.4rem,6.3vw,6rem);letter-spacing:-.045em;line-height:.98;}
+.hero h1 .accent {color:#8A6835;}
+.hero .lede {max-width:52ch;color:#46574E;margin:26px 0 32px;font-size:clamp(1.06rem,1.65vw,1.2rem);line-height:1.7;}
+.btn {background:#243D34;color:#FFFFFF;border-radius:5px;box-shadow:none;padding:17px 25px;font-weight:600;}
+.btn:hover {background:#345647;box-shadow:0 10px 24px rgba(36,61,52,.15);}
+.btn-quiet {background:transparent;color:#243D34;border:1px solid #B8C2B7;box-shadow:none;}
+.ghost,.ghost-link {color:#243D34;border-color:#C6A46A;}
+.news {color:#44574C;}
+.news span {color:#795D35;}
+.shelf {gap:14px;padding:10px;}
+.shelf a {border-radius:6px;background:#FFF;box-shadow:0 15px 36px -18px rgba(36,61,52,.26);border:5px solid #fff;}
+.shelf a:hover {box-shadow:0 20px 35px -16px rgba(36,61,52,.34),0 0 0 1px #C6A46A;}
+.perks {color:#43564B;}
+.perks svg {color:#8A6835;}
+#work {padding-top:clamp(54px,6vw,85px);}
+.proj-head .eyebrow,.eyebrow {color:#856639;}
+.proj-head p {color:#526256;}
+.projects {gap:22px;}
+.card {border-radius:8px;background:#fff;border-color:#E7DFD3;box-shadow:0 9px 29px rgba(36,61,52,.045);}
+.card:hover {border-color:#C6A46A;box-shadow:0 22px 38px rgba(36,61,52,.13);}
+.thumb {background:#F5F0E8;}
+.card-body {padding:19px 19px 23px;gap:9px;}
+.card-body h3 {font-size:1.5rem;line-height:1.12;font-family:var(--display);font-weight:700;}
+.card-body .idx,.card-body p {color:#536157;}
+.card-body .idx {letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;}
+.buy {color:#795D35;border-color:#E9E0D3;}
+.price {color:#243D34;}
+.chip {background:#FFF;border-color:#E5DCCE;color:#44574C;}
+.timeline li,.about-copy p {color:#44574C;}
+.timeline li::before {background:#B69052;}
+.bpost {background:#FFF;border-color:#E5DCCE;}
+.bpost p,.bmeta {color:#58675C;}
+.signup {background:#243D34;border-color:#243D34;border-radius:8px;color:#FFF;padding:clamp(28px,4vw,52px);}
+.signup h2,.signup .eyebrow {color:#F4E3BC;}
+.signup p,.signup .fine {color:#E5E8E3;}
+.signup .btn {background:#C6A46A;color:#243D34;}
+.signup .btn:hover {background:#E0BF83;}
+input,textarea {background:#FFF;color:#243D34;border-color:#C8D0C4;}
+footer {color:#526256;border-color:#E5DCCE;}
+.pshare {background:#243D34;color:#fff;}
+.pshare-menu {background:#fff;color:#243D34;box-shadow:0 12px 36px rgba(36,61,52,.16);}
+.pshare-menu button {color:#243D34;}
+.pshare-menu button:hover {background:#FAF6EF;}
+@media(max-width:800px) {
+ .hero {grid-template-columns:1fr;gap:35px;}
+ .hero-copy {max-width:680px;}
+ .shelf {width:min(100%,610px);margin-inline:auto;}
+ .shelf a:nth-child(even) {translate:0 12px;}
+}
+@media(max-width:600px) {
+ .hero {padding-top:44px;}
+ .hero h1 {font-size:clamp(3.05rem,12vw,4.3rem);}
+ .hero-kicker {font-size:.7rem;}
+ .bar .logo {font-size:1.55rem;}
+ .site-nav {background:#FAF6EF;}
+ .site-nav a[aria-current="page"] {color:#795D35;}
+ .projects {gap:14px;}
+ .card-body {padding:14px;}
+ .card-body h3 {font-size:1.32rem;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .shelf a,.card,.btn {animation:none!important;transition:none!important;}
+}
