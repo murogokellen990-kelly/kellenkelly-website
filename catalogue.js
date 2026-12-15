@@ -24,6 +24,7 @@
     status.textContent = visible + (visible === 1 ? ' product' : ' products') + ' shown';
   }
 
+  controls.hidden = false;
   controls.addEventListener('click', function (event) {
     var button = event.target.closest('button[data-filter]');
     if (!button || !controls.contains(button)) return;
