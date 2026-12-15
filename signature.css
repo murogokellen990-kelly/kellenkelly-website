@@ -94,3 +94,68 @@ footer {color:#526256;border-color:#E5DCCE;}
 @media(prefers-reduced-motion:reduce) {
  .shelf a,.card,.btn {animation:none!important;transition:none!important;}
 }
+
+/* Phase 2 — readable hero, polished product shelf, browsable catalogue */
+.hero {
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(36px,5vw,76px);
+  align-items:center;
+  padding-block:clamp(46px,6vw,82px) clamp(42px,6vw,76px);
+}
+.hero-copy {max-width:730px;}
+.hero h1 {
+  font-size:clamp(2.9rem,4.65vw,4.75rem);
+  line-height:1.025;
+  letter-spacing:-.035em;
+  max-width:14ch;
+}
+.hero .lede {margin:22px 0 24px;max-width:49ch;}
+.hero-kicker {margin-bottom:15px;}
+.hero-row {gap:18px;}
+.hero .perks {margin-top:23px;}
+.hero .news {margin-top:21px;}
+.shelf {
+  max-width:510px;
+  width:100%;
+  margin-inline:auto;
+  padding:18px 10px 32px;
+  gap:clamp(12px,1.7vw,20px);
+}
+.shelf a {border-width:6px;box-shadow:0 16px 32px -17px rgba(36,61,52,.22);}
+.shelf a:nth-child(even) {translate:0 18px;}
+.shelf img {aspect-ratio:1/1;object-fit:cover;display:block;}
+.collection-intro {max-width:58ch;}
+.collection-filters {display:flex;gap:9px;flex-wrap:wrap;margin:-14px 0 26px;}
+.collection-filter {
+  border:1px solid #D4C8B6;
+  background:#FFF;
+  color:#243D34;
+  font:600 .85rem/1.25 var(--body);
+  border-radius:999px;
+  min-height:44px;
+  padding:10px 17px;
+  cursor:pointer;
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+.collection-filter:hover {border-color:#7A936F;background:#F2F5ED;}
+.collection-filter[aria-pressed="true"] {background:#243D34;color:#FFF;border-color:#243D34;}
+.collection-filter:focus-visible {outline:3px solid #AD8552;outline-offset:3px;}
+.collection-status {font-size:.85rem;color:#5B675E;margin:0 0 18px;}
+.projects > .card[hidden] {display:none!important;}
+.projects .cover {object-fit:cover;}
+@media(max-width:800px) {
+  .hero {grid-template-columns:1fr;gap:22px;padding-top:42px;}
+  .hero-copy {max-width:670px;}
+  .hero h1 {font-size:clamp(3rem,7vw,4.3rem);max-width:17ch;}
+  .shelf {max-width:520px;padding-top:8px;}
+}
+@media(max-width:600px) {
+  .hero {padding-top:32px;}
+  .hero h1 {font-size:clamp(2.65rem,10.1vw,3.7rem);max-width:100%;}
+  .hero .lede {margin:18px 0 20px;font-size:1.02rem;}
+  .hero-row {gap:14px;}
+  .shelf {max-width:440px;gap:12px;padding-bottom:22px;}
+  .shelf a:nth-child(even) {translate:0 10px;}
+  .collection-filters {margin-top:-4px;gap:8px;}
+  .collection-filter {font-size:.8rem;padding:10px 13px;}
+}
