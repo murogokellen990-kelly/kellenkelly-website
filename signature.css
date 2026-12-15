@@ -262,3 +262,6 @@ footer a:hover {color:#795D35;}
 @media(prefers-reduced-motion:reduce) {
   .collection-filter,.bpost {transition:none!important;}
 }
+
+/* Hide filters until the progressive-enhancement script activates them. */
+.collection-filters[hidden] {display:none!important;}
