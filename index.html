@@ -479,9 +479,11 @@ footer a{color:var(--soft)}
           <li><a href="https://www.linkedin.com/in/kellen-murogo-b88b592a4/" target="_blank" rel="noopener">LinkedIn <span>Kellen Murogo</span></a></li>
         </ul>
       </div>
-      <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="contact">
-        <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <form id="contactForm" name="contact" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New message from kellenkelly.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
         <div class="field">
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
@@ -531,7 +533,7 @@ const note = document.getElementById('formNote');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   let firstBad = null;
-  form.querySelectorAll('input:not([type="hidden"]):not([name="bot-field"]), textarea').forEach(el => {
+  form.querySelectorAll('input:not([type="hidden"]):not([name="_honey"]), textarea').forEach(el => {
     const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value.trim()));
     el.setAttribute('aria-invalid', bad ? 'true' : 'false');
     if (bad && !firstBad) firstBad = el;
@@ -542,23 +544,23 @@ form.addEventListener('submit', (e) => {
     firstBad.focus();
     return;
   }
-  // Send the message to Netlify Forms, which emails it to Kellen.
+  // Send the message through FormSubmit, which emails it to Kellen.
   const btn = form.querySelector('button[type="submit"]');
   const first = form.elements['name'].value.trim().split(' ')[0];
   btn.disabled = true;
   note.className = 'form-note';
   note.textContent = 'Sending...';
-  fetch('/', {
+  fetch('https://formsubmit.co/ajax/murogokellen990@gmail.com', {
     method: 'POST',
-    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-    body: new URLSearchParams(new FormData(form)).toString()
-  }).then(res => {
-    if (!res.ok) throw new Error(res.status);
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify(Object.fromEntries(new FormData(form)))
+  }).then(res => res.json().then(data => {
+    if (!res.ok || String(data.success) !== 'true') throw new Error(res.status);
     note.className = 'form-note ok';
     note.textContent = 'Thanks, ' + first + '! Your message has been sent. I will reply to your email soon.';
     form.reset();
     form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
-  }).catch(() => {
+  })).catch(() => {
     note.className = 'form-note err';
     note.textContent = 'Sorry, your message could not be sent. Please email me at murogokellen990@gmail.com instead.';
   }).finally(() => { btn.disabled = false; });
