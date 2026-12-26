@@ -265,3 +265,24 @@ footer a:hover {color:#795D35;}
 
 /* Hide filters until the progressive-enhancement script activates them. */
 .collection-filters[hidden] {display:none!important;}
+
+/* Floating book covers in the hero. To stop the motion, delete this block. */
+@keyframes cover-float {
+  from {transform:translateY(7px) rotate(-.7deg);}
+  to {transform:translateY(-9px) rotate(.7deg);}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .shelf a {animation:cover-float 3.6s ease-in-out infinite alternate;}
+  .shelf a:nth-child(2) {animation-duration:4.4s;animation-delay:-1.6s;}
+  .shelf a:nth-child(3) {animation-duration:4.9s;animation-delay:-3.1s;}
+  .shelf a:nth-child(4) {animation-duration:4s;animation-delay:-2.3s;}
+  .shelf a:hover,.shelf a:focus-visible {animation-play-state:paused;}
+}
+/* Phones: show two covers straight after the headline */
+@media (max-width:600px) {
+  .hero-copy {display:contents;}
+  .hero > .shelf {order:1;width:100%;margin-block:4px;}
+  .hero-copy > .lede,.hero-copy > .hero-row,.hero-copy > .perks,.hero-copy > .news {order:2;margin-block:4px;}
+  .hero-copy > .hero-kicker {margin-bottom:0;}
+  .shelf a:nth-child(n+3) {display:none;}
+}
