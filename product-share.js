@@ -1,4 +1,4 @@
-// Share button on each product card. Shares the product's Gumroad link with its title and cover.
+// Share button on each product card. Shares the product's shop link with its title and cover.
 // On phones it opens the phone's share menu (WhatsApp, Instagram, TikTok, Facebook...).
 // On computers it opens a small menu of networks.
 (function () {
@@ -65,7 +65,7 @@
     menu.querySelector('[data-net]').focus();
   }
 
-  document.querySelectorAll('a.card[href*="gumroad.com/l/"]').forEach(function (card) {
+  document.querySelectorAll('a.card[href*="gumroad.com/l/"], a.card[href*="payhip.com/b/"]').forEach(function (card) {
     var thumb = card.querySelector('.thumb'); if (!thumb) return;
     var btn = document.createElement('span');
     btn.className = 'pshare';
